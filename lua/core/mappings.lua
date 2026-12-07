@@ -45,6 +45,7 @@ map(
 )
 map("n", "<Leader>x", "viwx", { remap = true, desc = "단어 제거 (inner reg)" })
 map("n", "<Leader>d", "viwd", { remap = true, desc = "단어 제거 (del reg)" })
+map("n", "<Leader>D", function() require("core.compare").run() end, { desc = "문서 비교 (Compare) 열기/닫기" })
 map("n", "<Leader>pi", 'viw"_x"iP', { desc = "paste from inner clipboard('i')" })
 map("n", "<Leader>pd", 'viw"_x"dP', { desc = "paste from deleted" })
 map("n", "<Leader>ps", 'viw"_xP', { desc = "paste from system clipboard" })
