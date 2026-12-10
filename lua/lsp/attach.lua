@@ -33,7 +33,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
       map("n", "gd", function() vim.lsp.buf.definition() end, { desc = "Show the definition of current symbol" })
     end
     if client:supports_method "textDocument/references" then
-      map("n", "gr", function() vim.lsp.buf.references() end, { desc = "References of current symbol" })
+      map("n", "gr", "<cmd>Trouble lsp_references toggle<cr>", { desc = "References of current symbol" })
     end
     if client:supports_method "textDocument/declaration" then
       map("n", "gD", function() vim.lsp.buf.declaration() end, { desc = "Declaration of current symbol" })

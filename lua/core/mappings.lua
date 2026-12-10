@@ -125,7 +125,7 @@ map("n", "]e", diagnostic_jump(true, "ERROR"), { desc = "Next error" })
 map("n", "[w", diagnostic_jump(false, "WARN"), { desc = "Previous warning" })
 map("n", "]w", diagnostic_jump(true, "WARN"), { desc = "Next warning" })
 
-for _, lhs in ipairs { "grr", "gri", "grn", "grt" } do
+for _, lhs in ipairs { "grr", "gri", "grn", "grt", "grx" } do
   pcall(vim.keymap.del, "n", lhs)
 end
 pcall(vim.keymap.del, { "n", "x" }, "gra")
