@@ -1,9 +1,12 @@
 ---@type LazySpec
+local platform = require "core.platform"
+local kitty = platform.in_kitty and not platform.in_tmux
+
 return {
   -- Manual resize: <C-w>r enters resize mode, hjkl to adjust.
   {
     "smart-splits-nvim/smart-splits.nvim",
-    event = "VeryLazy",
+    event = not kitty and "VeryLazy" or nil,
     dependencies = { "pogyomo/submode.nvim" },
     config = function()
       require("smart-splits").setup {}

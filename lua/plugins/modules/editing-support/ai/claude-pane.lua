@@ -17,27 +17,30 @@ local pane_ids = {}
 
 ---@type table<string, ClaudePaneBackend>
 local backend_defs = {
-  wezterm = {
-    is_active = function() return platform.in_wezterm end,
-    current_pane = function() return vim.env.WEZTERM_PANE end,
+  kitty = {
+    is_active = function() return platform.in_kitty end,
+    current_pane = function() return vim.env.KITTY_WINDOW_ID end,
     pane_size = function(target)
-      local info = vim.fn.system "wezterm cli list --format json 2>/dev/null"
-      local ok, panes = pcall(vim.json.decode, info)
-      if not ok then return nil, nil end
-      for _, p in ipairs(panes) do
-        if tostring(p.pane_id) == tostring(target) then return p.size.cols, p.size.rows end
+      if target ~= nil and vim.env.KITTY_WINDOW_ID ~= nil and tostring(target) == vim.env.KITTY_WINDOW_ID then
+        return vim.o.columns, vim.o.lines
       end
       return nil, nil
     end,
     split_cmd = function(target, horizontal, percent, env_table, shell_cmd)
       local cmd = {
-        "wezterm",
-        "cli",
-        "split-pane",
-        "--pane-id",
-        tostring(target),
-        horizontal and "--right" or "--bottom",
-        "--percent",
+        "kitten",
+        "@",
+        "launch",
+        "--match",
+        "window_id:" .. tostring(target),
+        "--source-window",
+        "id:" .. tostring(target),
+        "--next-to",
+        "id:" .. tostring(target),
+        "--cwd",
+        "current",
+        "--location=" .. (horizontal and "vsplit" or "hsplit"),
+        "--bias",
         percent,
       }
       if env_table then
@@ -49,7 +52,7 @@ local backend_defs = {
       vim.list_extend(cmd, { "--", platform.shell, "-lc", shell_cmd })
       return cmd
     end,
-    kill = function(id) vim.fn.system("wezterm cli kill-pane --pane-id " .. id) end,
+    kill = function(id) vim.fn.system { "kitten", "@", "close-window", "--match", "id:" .. tostring(id) } end,
   },
   tmux = {
     is_active = function() return platform.in_tmux end,
@@ -75,9 +78,8 @@ local backend_defs = {
     end,
     kill = function(id) vim.fn.system("tmux kill-pane -t " .. id .. " 2>/dev/null") end,
   },
-  -- kitty: add a ClaudePaneBackend table here and list it in backend_order
 }
-local backend_order = { "wezterm", "tmux" }
+local backend_order = { "tmux", "kitty" }
 
 -- lazy init: defer external command calls until first use
 local _initialized = false
@@ -130,7 +132,7 @@ end
 function M.open()
   ensure_init()
   if not backend or not nvim_pane then
-    vim.notify("claude-pane: no supported terminal detected (wezterm/tmux)", vim.log.levels.WARN)
+    vim.notify("claude-pane: no supported terminal detected (tmux/kitty)", vim.log.levels.WARN)
     return
   end
   local raw = vim.fn.system(build_split_cmd "claude")
@@ -147,7 +149,7 @@ end
 function M.external_cmd(cmd_string, env_table)
   ensure_init()
   if not backend or not nvim_pane then
-    vim.notify("claude-pane: no supported terminal detected (wezterm/tmux)", vim.log.levels.WARN)
+    vim.notify("claude-pane: no supported terminal detected (tmux/kitty)", vim.log.levels.WARN)
     return nil
   end
   -- No way to track the pane id claudecode creates, so it's not added to pane_ids.

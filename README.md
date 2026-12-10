@@ -84,7 +84,7 @@ for input latency:
 | Plugin | Role |
 |:-------|:-----|
 | claudecode.nvim | Claude Code IDE integration: terminal, diffs |
-| claude-pane (custom) | External Claude CLI panes over wezterm/tmux |
+| claude-pane (custom) | External Claude CLI panes over kitty/tmux |
 
 ### Colorschemes
 

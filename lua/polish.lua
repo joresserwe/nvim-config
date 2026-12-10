@@ -5,7 +5,6 @@ require "core.autocmds"
 require "core.mappings"
 require "lsp.setup"
 require("highlights").setup()
-require "integrations.term"
 require "integrations.clipboard"
 require "integrations.memo"
 require("plugins.modules.editing-support.ai.claude-pane").setup()

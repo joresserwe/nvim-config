@@ -7,10 +7,10 @@ Personal Neovim config on **plain lazy.nvim** + native APIs (Neovim 0.12+). Lua.
 Runs on **macOS (native)** and **WinOS (WSL2 Ubuntu)** from a single shared repo — no `mac/`/`win/` split. OS differences are handled inline via `core/platform.lua` + `cond =` plugin gating. `lazy-lock.json` is gitignored — plugin versions are per-machine. OS isolation rule: a macOS-only edit must not touch WinOS-only code, and vice versa; portable changes apply to both 1:1.
 
 Known OS/environment-sensitive files (exploration map — open these first for cross-platform work):
-- `integrations/term/` — per-terminal backends dispatched by `term/init.lua` (wezterm: OSC 1337 user_var broadcast).
+- `integrations/` — terminal and editor integrations loaded by `polish.lua`.
 - `integrations/clipboard.lua` — WSL2-only clipboard provider (win32yank/clip.exe fallback).
 - `modules/utils/im-select.lua` — IME switcher, macOS vs WinOS binaries.
-- `modules/editing-support/ai/claude-pane.lua` — depends on wezterm/tmux env vars and hardcoded shell.
+- `modules/editing-support/ai/claude-pane.lua` — depends on kitty/tmux env vars and the configured shell.
 
 ## Architecture
 

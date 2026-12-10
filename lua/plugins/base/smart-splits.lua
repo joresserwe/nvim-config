@@ -1,12 +1,13 @@
 -- Load early when a mux is detected (uses core.platform).
 local platform = require "core.platform"
-local mux = platform.in_tmux or platform.in_wezterm
+local kitty = platform.in_kitty and not platform.in_tmux
+local mux = platform.in_tmux or platform.in_kitty
 
 return {
   "smart-splits-nvim/smart-splits.nvim",
   tag = "v2.1.1-final",
-  lazy = true,
-  event = mux and "VeryLazy" or nil,
+  lazy = not kitty,
+  event = not kitty and mux and "VeryLazy" or nil,
   opts = { ignored_filetypes = { "nofile", "quickfix", "qf", "prompt" }, ignored_buftypes = { "nofile" } },
   keys = {
     { "<C-H>", function() require("smart-splits").move_cursor_left() end, desc = "Move to left split" },

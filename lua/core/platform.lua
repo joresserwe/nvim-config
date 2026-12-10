@@ -26,10 +26,7 @@ M.is_light = M.profile == "light"
 -- User login shell (ensures rc files are sourced). Falls back to sh.
 M.shell = vim.env.SHELL or "/bin/sh"
 
--- WSL domains don't get WEZTERM_PANE, so also detect via TERM_PROGRAM.
--- TERM_PROGRAM can be "WezTerm"/"wezterm"/"WEZ_TERM" depending on env, so match a substring.
-M.in_wezterm = vim.env.WEZTERM_PANE ~= nil
-  or ((vim.env.TERM_PROGRAM or ""):lower():find "wez") ~= nil
+M.in_kitty = M.is_mac and vim.env.KITTY_WINDOW_ID ~= nil
 M.in_tmux = vim.env.TMUX ~= nil
 
 --- Whether an executable is on PATH.
