@@ -67,6 +67,10 @@ vim.api.nvim_create_autocmd("VimEnter", {
 })
 
 local function is_running_nvim(pid)
+  if require("core.platform").is_mac then
+    local proc = pid > 0 and vim.api.nvim_get_proc(pid)
+    return type(proc) == "table" and proc.name == "nvim"
+  end
   local f = pid > 0 and io.open(("/proc/%d/comm"):format(pid))
   if not f then
     return false
