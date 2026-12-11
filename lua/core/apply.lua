@@ -13,7 +13,6 @@ local base_opt = {
   confirm = true,
   copyindent = true,
   cursorline = true,
-  diffopt = vim.list_extend(vim.opt.diffopt:get(), { "algorithm:histogram", "linematch:60" }),
   expandtab = true,
   fillchars = {
     eob = " ",
@@ -68,6 +67,8 @@ opt.foldenable = true
 local lazy_clipboard = opt.clipboard
 opt.clipboard = nil
 vim.schedule(function() vim.opt.clipboard = lazy_clipboard end)
+
+vim.opt.diffopt:append { "algorithm:histogram", "linematch:60" }
 
 for k, v in pairs(opt) do
   vim.opt[k] = v
