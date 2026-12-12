@@ -157,7 +157,7 @@ vim.api.nvim_create_autocmd("TextYankPost", {
   group = augroup "highlightyank",
   desc = "Highlight yanked text",
   pattern = "*",
-  callback = function() vim.hl.on_yank() end,
+  callback = function() (vim.hl.hl_op or vim.hl.on_yank)() end,
 })
 
 local large_buf_opts = { size = 1024 * 256, lines = 10000, line_length = 1000 }
